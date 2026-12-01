@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://bnqjjd4k8w4nn"]
+
+[ext_resource type="Script" uid="uid://djgglreo0dvp4" path="res://game/solar_system/planet_panel.gd" id="1_panel"]
+[ext_resource type="Theme" uid="uid://67yr7b2dkwjh" path="res://ui/theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://cn5rxpywaqxlf" path="res://game/passengers/planet_icon.gd" id="3_icon"]
+[ext_resource type="Material" uid="uid://cti4ji4gh5xnp" path="res://ui/glass.tres" id="90_glass"]
+[ext_resource type="Script" uid="uid://cxpievv81snbv" path="res://ui/hairline.gd" id="90_hairline"]
+
+[node name="PlanetPanel" type="MarginContainer" unique_id=2147144430]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_constants/margin_top = 62
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+script = ExtResource("1_panel")
+
+[node name="Sheet" type="PanelContainer" parent="." unique_id=1864369398]
+material = ExtResource("90_glass")
+custom_minimum_size = Vector2(480, 0)
+clip_contents = true
+layout_mode = 2
+theme_type_variation = &"SheetPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Sheet" unique_id=811084215]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Header" type="HBoxContainer" parent="Sheet/Rows" unique_id=2083007615]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PlanetIcon" type="ColorRect" parent="Sheet/Rows/Header" unique_id=605576375]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("3_icon")
+
+[node name="Titles" type="VBoxContainer" parent="Sheet/Rows/Header" unique_id=1530968246]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="PlanetNameLabel" type="Label" parent="Sheet/Rows/Header/Titles" unique_id=1164484599]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Planet"
+
+[node name="TaglineLabel" type="Label" parent="Sheet/Rows/Header/Titles" unique_id=1047905149]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "What it is known for"
+
+[node name="Rule" type="Control" parent="Sheet/Rows" unique_id=1625155362]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("90_hairline")
+color = Color(1, 1, 1, 0.1)
+horizontal = true
+
+[node name="Services" type="VBoxContainer" parent="Sheet/Rows" unique_id=987650556]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="WaitingTitle" type="Label" parent="Sheet/Rows/Services" unique_id=1733747462]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+text = "Waiting here"
+
+[node name="WaitingRows" type="VBoxContainer" parent="Sheet/Rows/Services" unique_id=1330770822]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="EmptyLabel" type="Label" parent="Sheet/Rows/Services" unique_id=18524571]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+theme_override_colors/font_color = Color(1, 1, 1, 0.35)
+text = "No one is waiting."
+
+[node name="Spacer" type="Control" parent="Sheet/Rows/Services" unique_id=555852281]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="LoreRule" type="Control" parent="Sheet/Rows/Services" unique_id=1993052834]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("90_hairline")
+color = Color(1, 1, 1, 0.1)
+horizontal = true
+
+[node name="Lore" type="MarginContainer" parent="Sheet/Rows/Services" unique_id=1318826275]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 12
+
+[node name="LoreLabel" type="Label" parent="Sheet/Rows/Services/Lore" unique_id=1096396580]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 76)
+layout_mode = 2
+theme_type_variation = &"BodyTextLabel"
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+text = "A few sentences about the planet."
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="Sheet/Rows" unique_id=2026300211]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[connection signal="pressed" from="Sheet/Rows/CloseButton" to="." method="_on_close_button_pressed"]

@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://ciwv4teguvu2s"]
+
+[ext_resource type="Script" uid="uid://d2yxgbv6dmo38" path="res://game/bus/bus_status_panel.gd" id="1_panel"]
+[ext_resource type="Theme" uid="uid://67yr7b2dkwjh" path="res://ui/theme.tres" id="2_theme"]
+[ext_resource type="Material" uid="uid://cti4ji4gh5xnp" path="res://ui/glass.tres" id="3_glass"]
+[ext_resource type="Script" uid="uid://bf21dpk28ap5b" path="res://game/bus/frameshift_key.gd" id="4_key"]
+[ext_resource type="PackedScene" uid="uid://ce3hkauxdygws" path="res://game/bus/route_bar.tscn" id="5_route_bar"]
+[ext_resource type="Texture2D" uid="uid://j6t52jcdwrsr" path="res://shared/icons/fuel.svg" id="6_fuel"]
+[ext_resource type="Script" uid="uid://djxl2kxm0tghb" path="res://game/bus/bus_key.gd" id="7_bus_key"]
+[ext_resource type="Texture2D" uid="uid://dt7n63aq7jtgn" path="res://game/bus/icons/thermometer.svg" id="8_thermometer"]
+[ext_resource type="Script" uid="uid://dcdn22pu2jb5x" path="res://game/bus/temperature_gauge.gd" id="9_gauge"]
+[ext_resource type="Script" uid="uid://cxpievv81snbv" path="res://ui/hairline.gd" id="10_hairline"]
+[ext_resource type="Script" uid="uid://dnnbag3cs4vji" path="res://game/bus/fuel_gauge.gd" id="11_fuel_gauge"]
+[ext_resource type="Script" uid="uid://bj02o6o147fhb" path="res://game/bus/temperature_readout.gd" id="12_temperature_readout"]
+[ext_resource type="Texture2D" uid="uid://dk45rmsg1kyic" path="res://game/bus/icons/honk.svg" id="13_honk"]
+[ext_resource type="PackedScene" uid="uid://buwt7muuiolkm" path="res://ui/tooltip/tooltip.tscn" id="14_tooltip"]
+[ext_resource type="Script" uid="uid://npct8d0v37gw" path="res://game/bus/shield_key.gd" id="15_shield_key"]
+[ext_resource type="Texture2D" uid="uid://cp3x08fadq1ki" path="res://game/bus/icons/shield.svg" id="16_shield"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fuel"]
+bg_color = Color(0.6, 0.949, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="BusStatusPanel" type="VBoxContainer" unique_id=1252999255]
+custom_minimum_size = Vector2(438, 0)
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_constants/separation = 0
+alignment = 2
+script = ExtResource("1_panel")
+
+[node name="RouteBar" parent="." unique_id=1017829025 instance=ExtResource("5_route_bar")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BusBar" type="PanelContainer" parent="." unique_id=1889564419]
+material = ExtResource("3_glass")
+layout_mode = 2
+theme_type_variation = &"BusBarPanel"
+
+[node name="Row" type="HBoxContainer" parent="BusBar" unique_id=752414464]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="FuelGauge" type="MarginContainer" parent="BusBar/Row" unique_id=581405897]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_bottom = 6
+script = ExtResource("11_fuel_gauge")
+
+[node name="FuelColumn" type="VBoxContainer" parent="BusBar/Row/FuelGauge" unique_id=812908986]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="FuelRow" type="HBoxContainer" parent="BusBar/Row/FuelGauge/FuelColumn" unique_id=1784337636]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="FuelNudge" type="MarginContainer" parent="BusBar/Row/FuelGauge/FuelColumn/FuelRow" unique_id=1652748653]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_top = 2
+
+[node name="FuelIcon" type="TextureRect" parent="BusBar/Row/FuelGauge/FuelColumn/FuelRow/FuelNudge" unique_id=1211769540]
+unique_name_in_owner = true
+self_modulate = Color(0.6, 0.949, 1, 1)
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_fuel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FuelLabel" type="Label" parent="BusBar/Row/FuelGauge/FuelColumn/FuelRow" unique_id=492183118]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DimLabel"
+text = "Fuel"
+
+[node name="FuelAmount" type="Label" parent="BusBar/Row/FuelGauge/FuelColumn/FuelRow" unique_id=2031955704]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallStrongLabel"
+text = "100%"
+horizontal_alignment = 2
+
+[node name="FuelBar" type="ProgressBar" parent="BusBar/Row/FuelGauge/FuelColumn" unique_id=1218609742]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_fuel")
+max_value = 1.0
+show_percentage = false
+
+[node name="FuelDivider" type="Control" parent="BusBar/Row" unique_id=24434892]
+custom_minimum_size = Vector2(1, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("10_hairline")
+
+[node name="TemperatureBox" type="MarginContainer" parent="BusBar/Row" unique_id=855712255]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_bottom = 4
+script = ExtResource("12_temperature_readout")
+
+[node name="TemperatureColumn" type="VBoxContainer" parent="BusBar/Row/TemperatureBox" unique_id=1787444508]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TemperatureRow" type="HBoxContainer" parent="BusBar/Row/TemperatureBox/TemperatureColumn" unique_id=340941190]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="TemperatureNudge" type="MarginContainer" parent="BusBar/Row/TemperatureBox/TemperatureColumn/TemperatureRow" unique_id=1417081630]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_top = 2
+
+[node name="TemperatureIcon" type="TextureRect" parent="BusBar/Row/TemperatureBox/TemperatureColumn/TemperatureRow/TemperatureNudge" unique_id=1980883492]
+unique_name_in_owner = true
+self_modulate = Color(0.549, 0.851, 0.4, 1)
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("8_thermometer")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TemperatureLabel" type="Label" parent="BusBar/Row/TemperatureBox/TemperatureColumn/TemperatureRow" unique_id=363116489]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DimLabel"
+text = "Temperature"
+
+[node name="TemperatureAmount" type="Label" parent="BusBar/Row/TemperatureBox/TemperatureColumn/TemperatureRow" unique_id=265599786]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallStrongLabel"
+text = "21°"
+horizontal_alignment = 2
+
+[node name="TemperatureBar" type="Control" parent="BusBar/Row/TemperatureBox/TemperatureColumn" unique_id=872206640]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("9_gauge")
+
+[node name="Divider" type="Control" parent="BusBar/Row" unique_id=2105485791]
+custom_minimum_size = Vector2(1, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("10_hairline")
+
+[node name="Controls" type="HBoxContainer" parent="BusBar/Row" unique_id=413320870]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="WindowsKey" type="Button" parent="BusBar/Row/Controls" unique_id=609719169]
+visible = false
+custom_minimum_size = Vector2(42, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyButton"
+script = ExtResource("7_bus_key")
+
+[node name="ShieldKey" type="Button" parent="BusBar/Row/Controls" unique_id=450239259]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(42, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyButton"
+script = ExtResource("15_shield_key")
+symbol = ExtResource("16_shield")
+action = &"shield"
+
+[node name="ShieldTooltip" parent="BusBar/Row/Controls/ShieldKey" unique_id=216921580 node_paths=PackedStringArray("target") instance=ExtResource("14_tooltip")]
+unique_name_in_owner = true
+layout_mode = 0
+target = NodePath("..")
+title = "Shield"
+sentence = "While up, the star heats the bus far less. Flying burns more fuel."
+side = 1
+
+[node name="HonkKey" type="Button" parent="BusBar/Row/Controls" unique_id=1020392020]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(42, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyButton"
+script = ExtResource("7_bus_key")
+symbol = ExtResource("13_honk")
+action = &"honk"
+
+[node name="Tooltip" parent="BusBar/Row/Controls/HonkKey" unique_id=1216278118 node_paths=PackedStringArray("target") instance=ExtResource("14_tooltip")]
+layout_mode = 0
+target = NodePath("..")
+title = "Honk"
+sentence = "Honking near a planet may increase the amount of waiting passengers."
+side = 1
+
+[node name="FrameshiftKey" type="Button" parent="BusBar/Row/Controls" unique_id=1574264474]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyButton"
+disabled = true
+script = ExtResource("4_key")
+action = &"frameshift"
+
+[connection signal="button_down" from="BusBar/Row/Controls/ShieldKey" to="." method="_on_shield_key_button_down"]
+[connection signal="button_down" from="BusBar/Row/Controls/HonkKey" to="." method="_on_honk_key_button_down"]
+[connection signal="button_up" from="BusBar/Row/Controls/HonkKey" to="." method="_on_honk_key_button_up"]
+[connection signal="button_down" from="BusBar/Row/Controls/FrameshiftKey" to="." method="_on_frameshift_key_button_down"]
+[connection signal="button_up" from="BusBar/Row/Controls/FrameshiftKey" to="." method="_on_frameshift_key_button_up"]

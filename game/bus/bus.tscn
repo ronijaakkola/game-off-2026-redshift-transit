@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://ct4to1se3fvep"]
+
+[ext_resource type="Script" uid="uid://dd4pdoap5rwvi" path="res://game/bus/bus.gd" id="1_bus"]
+[ext_resource type="Script" uid="uid://ddvccqtdkw6wu" path="res://game/bus/bus_model.gd" id="2_model"]
+[ext_resource type="Script" uid="uid://didki7xhd18nw" path="res://game/bus/route_line.gd" id="3_line"]
+[ext_resource type="AudioStream" uid="uid://dg1wkwtvkvyxx" path="res://game/bus/arrival.ogg" id="5_arrival"]
+[ext_resource type="PackedScene" uid="uid://binbtwxaodhoe" path="res://game/bus/models/bus.glb" id="6_glb"]
+[ext_resource type="Script" uid="uid://cq4kscykvshix" path="res://game/bus/thruster_trail.gd" id="7_trail"]
+[ext_resource type="Script" uid="uid://bl44x5cob22py" path="res://game/bus/fuel_tank.gd" id="8_fuel"]
+[ext_resource type="Script" uid="uid://dnnnb7j2pc502" path="res://game/bus/bus_temperature.gd" id="9_temperature"]
+[ext_resource type="Script" uid="uid://bku3behogiyk5" path="res://game/bus/heat_smoke.gd" id="10_smoke"]
+[ext_resource type="Script" uid="uid://dyujb2e5hvdou" path="res://game/bus/flight_sound.gd" id="11_flight"]
+[ext_resource type="AudioStream" uid="uid://dq1u3ecnw810g" path="res://game/bus/flying.ogg" id="12_flying"]
+[ext_resource type="Script" uid="uid://dwe6iusj6ya0b" path="res://game/bus/charge_sound.gd" id="13_charge"]
+[ext_resource type="AudioStream" uid="uid://jg54tnihhdp2" path="res://game/bus/charge.ogg" id="14_charge_cold"]
+[ext_resource type="AudioStream" uid="uid://c6ond1yaw32oy" path="res://game/bus/charge_stretched/charge_quick.ogg" id="15_charge_quick"]
+[ext_resource type="AudioStream" uid="uid://lh5o8idjqjca" path="res://game/bus/charge_stretched/charge_warm.ogg" id="16_charge_warm"]
+[ext_resource type="Script" uid="uid://b1pkc5jfp610e" path="res://game/bus/landing_sound.gd" id="18_landing"]
+[ext_resource type="AudioStream" uid="uid://wl33318s3x1k" path="res://game/bus/arrival_jingle.ogg" id="19_jingle"]
+
+[node name="Bus" type="Node3D" unique_id=845724280]
+script = ExtResource("1_bus")
+
+[node name="Model" type="Node3D" parent="." unique_id=11086623]
+unique_name_in_owner = true
+script = ExtResource("2_model")
+
+[node name="BusMesh" parent="Model" unique_id=754985143 instance=ExtResource("6_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.175, 0)
+
+[node name="RouteLine" type="MeshInstance3D" parent="." unique_id=341742303]
+unique_name_in_owner = true
+script = ExtResource("3_line")
+
+[node name="ThrusterTrail" type="MeshInstance3D" parent="." unique_id=1084277193]
+unique_name_in_owner = true
+script = ExtResource("7_trail")
+
+[node name="FuelTank" type="Node" parent="." unique_id=53952394]
+unique_name_in_owner = true
+script = ExtResource("8_fuel")
+
+[node name="Temperature" type="Node" parent="." unique_id=671619690]
+unique_name_in_owner = true
+script = ExtResource("9_temperature")
+
+[node name="HeatSmoke" type="CPUParticles3D" parent="." unique_id=1473411700 node_paths=PackedStringArray("temperature", "model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.15)
+script = ExtResource("10_smoke")
+temperature = NodePath("../Temperature")
+model = NodePath("../Model")
+
+[node name="FlightSound" type="Node" parent="." unique_id=291160042 node_paths=PackedStringArray("bus")]
+script = ExtResource("11_flight")
+sound = ExtResource("12_flying")
+bus = NodePath("..")
+
+[node name="LandingSound" type="Node" parent="." unique_id=1864935411 node_paths=PackedStringArray("bus")]
+script = ExtResource("18_landing")
+sound = ExtResource("5_arrival")
+jingle = ExtResource("19_jingle")
+bus = NodePath("..")
+
+[node name="ChargeSound" type="Node" parent="." unique_id=1646934840 node_paths=PackedStringArray("bus")]
+script = ExtResource("13_charge")
+sounds = Array[AudioStream]([ExtResource("14_charge_cold"), ExtResource("15_charge_quick"), ExtResource("16_charge_warm")])
+full_at = Array[float]([1.6667, 1.1111, 0.5556])
+bus = NodePath("..")

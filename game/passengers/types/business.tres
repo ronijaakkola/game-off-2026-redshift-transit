@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PassengerType" format=3 uid="uid://60rsjhpcpto3"]
+
+[ext_resource type="Script" uid="uid://x4cad2fcnynb" path="res://game/passengers/passenger_type.gd" id="1_type"]
+[ext_resource type="Resource" uid="uid://luqs0adq8oj6" path="res://game/passengers/needs/snack.tres" id="2_snack"]
+[ext_resource type="Resource" uid="uid://be5jdsgim3cu2" path="res://game/passengers/needs/drink.tres" id="3_drink"]
+[ext_resource type="Script" uid="uid://c2phktb6vlxmk" path="res://game/passengers/need.gd" id="4_need"]
+[ext_resource type="Texture2D" uid="uid://b3rsducjrugyu" path="res://game/passengers/icons/briefcase.svg" id="5_briefcase"]
+
+[resource]
+script = ExtResource("1_type")
+display_name = "Business"
+badges = Array[Texture2D]([ExtResource("5_briefcase")])
+wears_bow_tie = true
+description = "These passengers are more demanding but pay more."
+fare_multiplier = 1.6
+research_points = 3
+slack = 1.2
+needs = Array[ExtResource("4_need")]([ExtResource("2_snack"), ExtResource("3_drink")])
+need_interval_scale = 0.6
+idle_lines = Array[String](["Checking the time", "Reading reports", "Answering messages", "Going over the numbers", "Rehearsing a pitch"])
+sleep_lines = Array[String](["Sleeping..."])
+watch_lines = Array[String](["Watching a show", "Watching cat videos"])
+stop_tolerance = 2
+business_class_stops = 1
+stop_lines = Array[String](["“Another stop?!”", "“This is not my route!”", "“I asked for direct”", "“I’m missing my meeting”"])
+late_lines = Array[String](["“I’m late for a meeting”", "Rescheduling everything", "Tapping their watch", "Drafting a complaint"])
+overheat_lines = Array[String](["Loosening their collar", "Fanning with a report", "Drafting a complaint", "Asking for a refund", "Checking their suit for soot"])
+quest_declined_lines = Array[String](["“I’ll remember that”", "“So much for service”", "Noting it for the review"])
+quest_failed_lines = Array[String](["“That wasn’t the deal!”", "“We had an agreement”", "Drafting a complaint"])
+quest_done_lines = Array[String](["“Now that’s service”", "“Exactly as agreed”", "Drafting a glowing review"])
+names = Array[String](["Vontti", "Tuomazus", "Ev'elinis", "Rasmusar", "Jen'na", "Auron", "Ar'tturi", "Aenna-marek", "Taepani", "Fil'ip", "Sufoi", "Vinkent", "Monno", "Iveel", "Isabelix", "Lenon", "Meoje", "Tommus", "Neeleth", "Zhen'nifer", "Reizhis", "Lileth", "Thajoni", "Zhoanna", "Evelinus", "Sisus", "Veisa", "Han'nes", "Viljanenus", "Autar", "Tinhoun", "Kasperor", "Zari", "Tobiazor", "Ramion", "Viljamus", "Ozeila", "Irvor", "Mianka", "Harrus", "Aeila", "Kimen", "Lotteth", "Sylvon", "Aidra", "Adamen", "Alzan", "Er'nek", "Oros", "Ittram", "Peale", "Eemek", "Eerri", "Ail'ar", "Semo", "Oal'li", "Mon'iqar", "Jarion", "Iiriz", "Eisa", "Jaerno", "Aniit", "Sisqo", "Eerion", "Kaiza", "Miris", "Kaalle", "Zoin'tu", "Mie", "Aelarko", "Agas", "Allon", "Vil'ja", "Qimi", "Loloun", "Zaku", "Allis", "Topus", "Liaisa", "Rojrip", "Eolis", "Alinen", "Jianno", "Iroke", "Zhaana", "Noahor", "Irtep", "Nue"])

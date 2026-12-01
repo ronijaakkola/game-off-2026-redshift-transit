@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dosqy8bh07bb"]
+
+[ext_resource type="Script" uid="uid://u6cb1bticmi" path="res://game/passengers/kicked_passenger.gd" id="1_kicked"]
+[ext_resource type="Script" uid="uid://b0qfu6wawycw7" path="res://game/transmissions/voice/voice_speaker.gd" id="2_speaker"]
+[ext_resource type="PackedScene" uid="uid://gkp6mmkr0062" path="res://game/passengers/passenger_figure.tscn" id="3_figure"]
+
+[node name="KickedPassenger" type="Node3D" unique_id=672729603]
+script = ExtResource("1_kicked")
+
+[node name="Speaker" type="Node" parent="." unique_id=541868573]
+unique_name_in_owner = true
+script = ExtResource("2_speaker")
+
+[node name="Figure" parent="." unique_id=1972176138 instance=ExtResource("3_figure")]
+unique_name_in_owner = true
